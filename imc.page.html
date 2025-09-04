@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Calculadora IMC</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="calcular()">
+    <ion-item>
+      <ion-label position="stacked">Peso (kg)</ion-label>
+      <ion-input type="number" [(ngModel)]="peso" name="peso" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Altura (m)</ion-label>
+      <ion-input type="number" step="0.01" [(ngModel)]="altura" name="altura" required></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">Calcular</ion-button>
+  </form>
+
+  <ion-card *ngIf="resultado">
+    <ion-card-header>
+      <ion-card-title>{{ resultado.imc | number:'1.2-2' }}</ion-card-title>
+      <ion-card-subtitle>{{ resultado.classificacao }}</ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+</ion-content>
